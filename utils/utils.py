@@ -36,6 +36,7 @@ from tensorflow import gfile
 from utils.kernel_block_solver import BlockKernelSolver
 from utils.small_cnn import SmallCNN
 from utils.allconv import AllConv
+from utils.random_forest import RandomForest
 
 
 class Logger(object):
@@ -242,7 +243,13 @@ def get_model(method, seed=13):
     # Model does not work with weighted_expert or simulate_batch
     model = AllConv(random_state=seed)
     return model
-
+  elif method == "random_forest" or method == "rf":
+    model = RandomForest(random_state=seed)
+    params = {
+        "n_estimators": [50, 100, 200],
+        "max_depth": [None, 10, 20, 30],
+        "min_samples_split": [2, 5, 10]
+    }
   else:
     raise NotImplementedError("ERROR: " + method + " not implemented")
 
