@@ -25,6 +25,7 @@ import sys
 import numpy as np
 import scipy
 
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV
 from sklearn.svm import LinearSVC
@@ -234,6 +235,16 @@ def get_model(method, seed=13):
   elif method == "kernel_ls":
     model = BlockKernelSolver(random_state=seed)
     params = {"C": [10.0**(i) for i in range(-6, 1)]}
+  elif method == "random_forest":
+    model = RandomForestClassifier(
+        random_state=seed,
+        n_jobs=-1,
+        class_weight="balanced")
+    params = {
+        "n_estimators": [100, 200, 400],
+        "max_depth": [None, 10, 20],
+        "max_features": ["sqrt", "log2", None]
+    }
   elif method == "small_cnn":
     # Model does not work with weighted_expert or simulate_batch
     model = SmallCNN(random_state=seed)

@@ -129,6 +129,9 @@ Supported methods:
 *   Logistc Regression: scikit method with grid search wrapper for
     regularization parameter.
 
+*   Random Forest: scikit ensemble using bagged decision trees with
+    hyperparameter search.
+
 *   Small CNN: 4 layer CNN optimized using rmsprop implemented in Keras with
     tensorflow backend.
 
